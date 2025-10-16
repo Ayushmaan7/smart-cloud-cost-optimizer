@@ -23,6 +23,19 @@ It is a simple **serverless automation** built using AWS CLI, CloudWatch, Lambda
 
 ---
 
+## 🏗️ Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[CloudWatch Rule ⏰ <br> Triggers Daily] --> B[Lambda Function 🧠 <br> cost-analyzer.py]
+    B --> C[AWS Cost Explorer API 💲]
+    B --> D[DynamoDB Table 📊 <br> CloudUsageData]
+    B --> E{Cost > Threshold?}
+    E -- Yes --> F[SNS Topic ✉️ <br> Sends Email Alert]
+    E -- No --> G[No Alert ✅ <br> Cost Within Limit]
+```
+---
+
 ### 🧠 Skills Demonstrated
 - AWS CLI & Shell Scripting  
 - Lambda, CloudWatch, SNS, DynamoDB  
